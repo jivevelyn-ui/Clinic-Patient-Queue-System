@@ -3,8 +3,10 @@ package clinicqueuesystem;
 
 public class PriorityPatient extends Patient {
 
+    // Stores the specific priority classification
     private String priorityType;
 
+    // Constructor
     public PriorityPatient(String patientId, String fullName,
             int age, String birthdate, String address,
             int queueNumber, String classification,
@@ -16,10 +18,12 @@ public class PriorityPatient extends Patient {
         this.priorityType = priorityType;
     }
 
+    // Getter
     public String getPriorityType() {
         return priorityType;
     }
 
+    // Polymorphism: Overrides the parent method
     @Override
     public String getPatientType() {
         return "Priority";

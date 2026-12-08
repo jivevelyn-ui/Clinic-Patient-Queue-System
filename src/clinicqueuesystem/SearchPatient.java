@@ -15,9 +15,21 @@ public class SearchPatient extends javax.swing.JFrame {
     /**
      * Creates new form SearchPatient
      */
+    private PatientManager manager;
+    
     public SearchPatient() {
-        initComponents();
-    }
+    this(new PatientManager());
+}
+
+public SearchPatient(PatientManager manager) {
+    initComponents();
+
+    this.manager = manager;
+
+    txtResultPatientName.setEditable(false);
+    txtResultAssignedLane.setEditable(false);
+    txtResultQ.setEditable(false);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -31,17 +43,17 @@ public class SearchPatient extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        lblResults = new javax.swing.JLabel();
+        txtPatientID = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        btnClear = new javax.swing.JButton();
+        btnSearch = new javax.swing.JButton();
+        txtResultAssignedLane = new javax.swing.JTextField();
+        lblResultName = new javax.swing.JLabel();
+        lblResultAssignedLane = new javax.swing.JLabel();
+        txtResultPatientName = new javax.swing.JTextField();
+        lblResultQ = new javax.swing.JLabel();
+        txtResultQ = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -70,56 +82,56 @@ public class SearchPatient extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(207, 215, 249));
 
-        jLabel2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
-        jLabel2.setText("Results:");
+        lblResults.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        lblResults.setText("Results:");
 
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+        txtPatientID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField1ActionPerformed(evt);
+                txtPatientIDActionPerformed(evt);
             }
         });
 
         jLabel3.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel3.setText("Patient ID:");
 
-        jButton1.setText("Clear");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnClear.setText("Clear");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnClearActionPerformed(evt);
             }
         });
 
-        jButton2.setText("Search");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                btnSearchActionPerformed(evt);
             }
         });
 
-        jTextField2.addActionListener(new java.awt.event.ActionListener() {
+        txtResultAssignedLane.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField2ActionPerformed(evt);
+                txtResultAssignedLaneActionPerformed(evt);
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
-        jLabel4.setText("Patient Name");
+        lblResultName.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        lblResultName.setText("Patient Name");
 
-        jLabel5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
-        jLabel5.setText("Assigned Lane");
+        lblResultAssignedLane.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        lblResultAssignedLane.setText("Assigned Lane");
 
-        jTextField3.addActionListener(new java.awt.event.ActionListener() {
+        txtResultPatientName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField3ActionPerformed(evt);
+                txtResultPatientNameActionPerformed(evt);
             }
         });
 
-        jLabel6.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
-        jLabel6.setText("Queue Number");
+        lblResultQ.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        lblResultQ.setText("Queue Number");
 
-        jTextField4.addActionListener(new java.awt.event.ActionListener() {
+        txtResultQ.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField4ActionPerformed(evt);
+                txtResultQActionPerformed(evt);
             }
         });
 
@@ -129,28 +141,28 @@ public class SearchPatient extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(0, 136, Short.MAX_VALUE)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtPatientID, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(8, 8, 8)
-                .addComponent(jButton2)
+                .addComponent(btnSearch)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1)
+                .addComponent(btnClear)
                 .addGap(19, 19, 19))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(35, 35, 35)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblResultQ, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtResultQ, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblResultAssignedLane, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtResultAssignedLane, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblResultName, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtResultPatientName, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblResults, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel1Layout.createSequentialGroup()
@@ -163,24 +175,24 @@ public class SearchPatient extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2))
+                    .addComponent(txtPatientID, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnClear)
+                    .addComponent(btnSearch))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
+                        .addComponent(lblResults)
                         .addGap(20, 20, 20)
-                        .addComponent(jLabel4))
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblResultName))
+                    .addComponent(txtResultPatientName, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblResultAssignedLane, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(txtResultAssignedLane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblResultQ)
+                    .addComponent(txtResultQ, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(104, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel1Layout.createSequentialGroup()
@@ -211,29 +223,29 @@ public class SearchPatient extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtPatientIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPatientIDActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtPatientIDActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnClearActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnSearchActionPerformed
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+    private void txtResultAssignedLaneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtResultAssignedLaneActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_txtResultAssignedLaneActionPerformed
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void txtResultPatientNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtResultPatientNameActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_txtResultPatientNameActionPerformed
 
-    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
+    private void txtResultQActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtResultQActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField4ActionPerformed
+    }//GEN-LAST:event_txtResultQActionPerformed
 
     /**
      * @param args the command line arguments
@@ -260,52 +272,92 @@ public class SearchPatient extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new SearchPatient().setVisible(true));
     }
     
-private void btnSearchPatientActionPerformed(java.awt.event.ActionEvent evt) {
+    private void txtPatientID(java.awt.event.ActionEvent evt) {
 
-    String patientId = javax.swing.JOptionPane.showInputDialog(
-        this,
-        "Enter Patient ID:"
-    );
+    btnSearchActionPerformed(evt);
 
-    if (patientId == null || patientId.trim().isEmpty()) {
+}
+private void btnSearch(java.awt.event.ActionEvent evt) {
+
+    String patientId = txtPatientID.getText().trim();
+
+    if (patientId.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Please enter a Patient ID."
+        );
         return;
     }
 
-    Patient patient = manager.searchPatient(patientId.trim());
+    Patient patient = manager.searchPatient(patientId);
 
     if (patient == null) {
 
         javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Patient not found in the waiting queues."
+                this,
+                "Patient not found in the waiting queues."
         );
 
-    } else {
-
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Patient Found!\n"
-            + "Patient ID: " + patient.getPatientId()
-            + "\nQueue Number: " + patient.getQueueNumber()
-        );
+        clearResults();
+        return;
     }
+
+    int assignedLane = -1;
+
+    // Find the patient's assigned lane
+    for (int lane = 1; lane <= 4; lane++) {
+
+        PatientQueue queue = manager.getLane(lane);
+
+        for (int i = 0; i < queue.getSize(); i++) {
+
+            Patient current = queue.getAt(i);
+
+            if (current.getPatientId().equalsIgnoreCase(patientId)) {
+                assignedLane = lane;
+                break;
+            }
+        }
+
+        if (assignedLane != -1) {
+            break;
+        }
+    }
+
+    // Display patient information
+    txtResultPatientName.setText(patient.getFullName());
+    txtResultAssignedLane.setText(String.valueOf(assignedLane));
+    txtResultQ.setText(String.valueOf(patient.getQueueNumber()));
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Patient successfully found!"
+    );
+}
+
+private void clearResults() {
+
+    txtResultPatientName.setText("");
+    txtResultAssignedLane.setText("");
+    txtResultQ.setText("");
+
 }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnSearch;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
+    private javax.swing.JLabel lblResultAssignedLane;
+    private javax.swing.JLabel lblResultName;
+    private javax.swing.JLabel lblResultQ;
+    private javax.swing.JLabel lblResults;
+    private javax.swing.JTextField txtPatientID;
+    private javax.swing.JTextField txtResultAssignedLane;
+    private javax.swing.JTextField txtResultPatientName;
+    private javax.swing.JTextField txtResultQ;
     // End of variables declaration//GEN-END:variables
 }

@@ -125,4 +125,61 @@ public class PatientManager {
 
         return null;
     }
+    
+    
+    // Collect all patients from the four lanes
+    public Patient[] getAllPatients() {
+
+        int total = lane1.getSize() + lane2.getSize()
+                  + lane3.getSize() + lane4.getSize();
+
+        Patient[] allPatients = new Patient[total];
+
+        PatientQueue[] lanes = {
+            lane1, lane2, lane3, lane4
+        };
+
+        int index = 0;
+
+        for (int i = 0; i < lanes.length; i++) {
+
+            for (int j = 0; j < lanes[i].getSize(); j++) {
+
+                Patient patient = lanes[i].getAt(j);
+
+                if (patient != null) {
+                    allPatients[index] = patient;
+                    index++;
+                }
+            }
+        }
+
+        return allPatients;
+    }
+
+    // Bubble Sort by queue number
+    public Patient[] sortPatientsByQueueNumber() {
+
+        Patient[] sortedPatients = getAllPatients();
+
+        for (int i = 0; i < sortedPatients.length - 1; i++) {
+
+            for (int j = 0;
+                    j < sortedPatients.length - i - 1; j++) {
+
+                if (sortedPatients[j].getQueueNumber()
+                        > sortedPatients[j + 1].getQueueNumber()) {
+
+                    Patient temp = sortedPatients[j];
+
+                    sortedPatients[j] = sortedPatients[j + 1];
+
+                    sortedPatients[j + 1] = temp;
+                }
+            }
+        }
+
+        return sortedPatients;
+    }
+
 }

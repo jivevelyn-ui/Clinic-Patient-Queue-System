@@ -1,6 +1,3 @@
-//import javax.swing.ImageIcon;
-//import java.awt.Image;
-
 package clinicqueuesystem;
 
 public class PatientRegistration extends javax.swing.JFrame {
@@ -8,46 +5,54 @@ public class PatientRegistration extends javax.swing.JFrame {
     private PatientManager manager;
 
     public PatientRegistration(PatientManager manager) {
+
         initComponents();
-        
-//                ImageIcon icon = new ImageIcon(
-//              getClass().getResource("/yourpackage/images/doctor.png")
-//          );
-//
-//          Image img = icon.getImage();
-//
-//          Image resized = img.getScaledInstance(
-//              120, 120, Image.SCALE_SMOOTH
-//          );
-//
-//          lblDoctor.setIcon(new ImageIcon(resized));
-//      }
-//
-//        this.manager = manager;
-//        
-//        txtID.setEditable(false);
-//        txtQueue.setEditable(false);
-//        txtAge.setEditable(false);
-//
-//        txtID.setText("");
-//        txtQueue.setText("");
-// 
-//        txtID.setEditable(false);
-//        txtQueue.setEditable(false);
-//        txtAge.setEditable(false);
-//
-//        buttonGroup1.clearSelection();
-//        buttonGroup2.clearSelection();
-//        
-//        btnReturn.setText("Return to Dashboard");
-//        
-//        btnReturn.addActionListener(new java.awt.event.ActionListener() {
-//        
-//        public void actionPerformed(java.awt.event.ActionEvent evt) {
-//            btnReturnActionPerformed(evt);
-//        }
-//    });
-//    }
+
+        this.manager = manager;
+
+        // Load Doctor Image
+        try {
+            URL imageURL = getClass().getResource(
+                    "/clinicqueuesystem/images/doctor.png"
+            );
+
+            if (imageURL != null) {
+
+                ImageIcon icon = new ImageIcon(imageURL);
+
+                Image img = icon.getImage();
+
+                Image resized = img.getScaledInstance(
+                        120, 120, Image.SCALE_SMOOTH
+                );
+
+                jLabel11.setIcon(new ImageIcon(resized));
+                jLabel11.setText("");
+
+            } else {
+                System.out.println("Doctor image not found.");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Image loading error: " + e.getMessage());
+        }
+
+        // Set fields to read-only
+        txtID.setEditable(false);
+        txtQueue.setEditable(false);
+        txtAge.setEditable(false);
+
+        // Clear selections
+        buttonGroup1.clearSelection();
+        buttonGroup2.clearSelection();
+
+        // Return button
+        btnReturn.setText("Return to Dashboard");
+
+        btnReturn.addActionListener(evt -> {
+            btnReturnActionPerformed(evt);
+        });
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
