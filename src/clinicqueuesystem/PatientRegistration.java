@@ -1,3 +1,6 @@
+//import javax.swing.ImageIcon;
+//import java.awt.Image;
+
 package clinicqueuesystem;
 
 public class PatientRegistration extends javax.swing.JFrame {
@@ -6,32 +9,45 @@ public class PatientRegistration extends javax.swing.JFrame {
 
     public PatientRegistration(PatientManager manager) {
         initComponents();
-
-        this.manager = manager;
         
-        txtID.setEditable(false);
-        txtQueue.setEditable(false);
-        txtAge.setEditable(false);
-
-        txtID.setText("");
-        txtQueue.setText("");
- 
-        txtID.setEditable(false);
-        txtQueue.setEditable(false);
-        txtAge.setEditable(false);
-
-        buttonGroup1.clearSelection();
-        buttonGroup2.clearSelection();
-        
-        btnReturn.setText("Return to Dashboard");
-        
-        btnReturn.addActionListener(new java.awt.event.ActionListener() {
-        
-        public void actionPerformed(java.awt.event.ActionEvent evt) {
-            btnReturnActionPerformed(evt);
-        }
-    });
-    }
+//                ImageIcon icon = new ImageIcon(
+//              getClass().getResource("/yourpackage/images/doctor.png")
+//          );
+//
+//          Image img = icon.getImage();
+//
+//          Image resized = img.getScaledInstance(
+//              120, 120, Image.SCALE_SMOOTH
+//          );
+//
+//          lblDoctor.setIcon(new ImageIcon(resized));
+//      }
+//
+//        this.manager = manager;
+//        
+//        txtID.setEditable(false);
+//        txtQueue.setEditable(false);
+//        txtAge.setEditable(false);
+//
+//        txtID.setText("");
+//        txtQueue.setText("");
+// 
+//        txtID.setEditable(false);
+//        txtQueue.setEditable(false);
+//        txtAge.setEditable(false);
+//
+//        buttonGroup1.clearSelection();
+//        buttonGroup2.clearSelection();
+//        
+//        btnReturn.setText("Return to Dashboard");
+//        
+//        btnReturn.addActionListener(new java.awt.event.ActionListener() {
+//        
+//        public void actionPerformed(java.awt.event.ActionEvent evt) {
+//            btnReturnActionPerformed(evt);
+//        }
+//    });
+//    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -75,6 +91,7 @@ public class PatientRegistration extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         btnRegister = new javax.swing.JButton();
         btnReturn = new javax.swing.JButton();
+        jLabel11 = new javax.swing.JLabel();
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -218,8 +235,9 @@ public class PatientRegistration extends javax.swing.JFrame {
                                         .addGap(18, 18, 18)
                                         .addComponent(rbtnFemale)
                                         .addGap(18, 18, 18)
-                                        .addComponent(rbtnMale)))))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addComponent(rbtnMale)))
+                                .addGap(33, 33, 33)))
+                        .addContainerGap(60, Short.MAX_VALUE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtQueue, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -306,6 +324,8 @@ public class PatientRegistration extends javax.swing.JFrame {
         btnReturn.setForeground(new java.awt.Color(0, 0, 0));
         btnReturn.setText("Return to Dashboard");
 
+        jLabel11.setText("jLabel11");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -319,7 +339,9 @@ public class PatientRegistration extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(165, 165, 165))))
+                        .addGap(28, 28, 28)
+                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(48, 48, 48))))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addComponent(btnReturn)
@@ -330,8 +352,13 @@ public class PatientRegistration extends javax.swing.JFrame {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(jLabel1)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addComponent(jLabel1))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -591,6 +618,7 @@ public class PatientRegistration extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

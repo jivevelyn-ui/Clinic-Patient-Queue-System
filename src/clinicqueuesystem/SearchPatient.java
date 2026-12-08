@@ -259,6 +259,38 @@ public class SearchPatient extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new SearchPatient().setVisible(true));
     }
+    
+private void btnSearchPatientActionPerformed(java.awt.event.ActionEvent evt) {
+
+    String patientId = javax.swing.JOptionPane.showInputDialog(
+        this,
+        "Enter Patient ID:"
+    );
+
+    if (patientId == null || patientId.trim().isEmpty()) {
+        return;
+    }
+
+    Patient patient = manager.searchPatient(patientId.trim());
+
+    if (patient == null) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Patient not found in the waiting queues."
+        );
+
+    } else {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Patient Found!\n"
+            + "Patient ID: " + patient.getPatientId()
+            + "\nQueue Number: " + patient.getQueueNumber()
+        );
+    }
+}
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
