@@ -1,7 +1,7 @@
+
 package clinicqueuesystem;
 
-
-    public class PriorityPatient extends Patient {
+public class PriorityPatient extends Patient {
 
     private String priorityType;
 

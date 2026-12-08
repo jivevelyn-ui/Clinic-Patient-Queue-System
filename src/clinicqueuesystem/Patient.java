@@ -1,6 +1,8 @@
+
 package clinicqueuesystem;
 
-public class Patient {
+public abstract class Patient {
+
     private String patientId;
     private String fullName;
     private int age;
@@ -56,9 +58,8 @@ public class Patient {
         return gender;
     }
 
-    public String getPatientType() {
-        return "Regular";
-    }
+    // Abstract method
+    public abstract String getPatientType();
 }
 
 
