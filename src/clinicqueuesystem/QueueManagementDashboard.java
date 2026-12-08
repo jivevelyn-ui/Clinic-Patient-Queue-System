@@ -8,14 +8,14 @@ public class QueueManagementDashboard extends javax.swing.JFrame {
         this(new PatientManager());
     }
 
-    public QueueManagementDashboard(PatientManager manager) {
-        initComponents();
+public QueueManagementDashboard(PatientManager manager) {
 
-        this.manager = manager;
+    initComponents();
 
+    this.manager = manager;
 
-        refreshQueues();
-    }
+    refreshQueues();
+}
     private void callNextPatient(int laneNumber) {
 
     Patient patient = manager.callNextPatient(laneNumber);
@@ -1230,5 +1230,7 @@ public class QueueManagementDashboard extends javax.swing.JFrame {
 
         textArea.setText(display.toString());
     }
+    
+    
 }
 
