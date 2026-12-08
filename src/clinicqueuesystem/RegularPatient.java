@@ -1,3 +1,4 @@
+
 package clinicqueuesystem;
 
 public class RegularPatient extends Patient {
@@ -16,5 +17,3 @@ public class RegularPatient extends Patient {
         return "Regular";
     }
 }
-    
-
