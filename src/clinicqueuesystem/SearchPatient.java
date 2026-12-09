@@ -242,15 +242,40 @@ public SearchPatient(PatientManager manager) {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtPatientIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPatientIDActionPerformed
-        // TODO add your handling code here:
+        btnSearchActionPerformed(evt);
     }//GEN-LAST:event_txtPatientIDActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        // TODO add your handling code here:
+        txtPatientID.setText("");
+        clearResults();
+        txtPatientID.requestFocus();
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
+        String patientId = txtPatientID.getText().trim();
+
+        if (patientId.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter a Patient ID."
+            );
+            return;
+        }
+
+        Patient patient = manager.searchPatient(patientId);
+
+        if (patient == null) {
+            clearResults();
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Patient not found in the waiting queues."
+            );
+            return;
+        }
+
+        txtResultPatientName.setText(patient.getFullName());
+        txtResultAssignedLane.setText(findLaneName(patientId));
+        txtResultQ.setText("Q-" + patient.getQueueNumber());
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void txtResultAssignedLaneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtResultAssignedLaneActionPerformed
@@ -266,7 +291,9 @@ public SearchPatient(PatientManager manager) {
     }//GEN-LAST:event_txtResultQActionPerformed
 
     private void btnReturnToQueueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReturnToQueueActionPerformed
-        // TODO add your handling code here:
+        QueueManagementDashboard dashboard = new QueueManagementDashboard(manager);
+        dashboard.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnReturnToQueueActionPerformed
 
     /**
@@ -294,87 +321,39 @@ public SearchPatient(PatientManager manager) {
         java.awt.EventQueue.invokeLater(() -> new SearchPatient().setVisible(true));
     }
     
-    private void txtPatientID(java.awt.event.ActionEvent evt) {
-
-    btnSearchActionPerformed(evt);
-
-}
-private void btnSearch(java.awt.event.ActionEvent evt) {
-
-    String patientId = txtPatientID.getText().trim();
-
-    if (patientId.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "Please enter a Patient ID."
-        );
-        return;
+    private void clearResults() {
+        txtResultPatientName.setText("");
+        txtResultAssignedLane.setText("");
+        txtResultQ.setText("");
     }
 
-    Patient patient = manager.searchPatient(patientId);
+    /**
+     * Looks through the four circular queues and returns the lane name.
+     * The queues themselves are not changed.
+     */
+    private String findLaneName(String patientId) {
+        String[] laneNames = {
+            "Priority Lane 1",
+            "Priority Lane 2",
+            "Regular Lane 3",
+            "Regular Lane 4"
+        };
 
-    if (patient == null) {
+        for (int lane = 1; lane <= 4; lane++) {
+            PatientQueue queue = manager.getLane(lane);
 
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "Patient not found in the waiting queues."
-        );
+            for (int i = 0; i < queue.getSize(); i++) {
+                Patient current = queue.getAt(i);
 
-        clearResults();
-        return;
-    }
-
-    int assignedLane = -1;
-
-    // Find the patient's assigned lane
-    for (int lane = 1; lane <= 4; lane++) {
-
-        PatientQueue queue = manager.getLane(lane);
-
-        for (int i = 0; i < queue.getSize(); i++) {
-
-            Patient current = queue.getAt(i);
-
-            if (current.getPatientId().equalsIgnoreCase(patientId)) {
-                assignedLane = lane;
-                break;
+                if (current != null
+                        && current.getPatientId().equalsIgnoreCase(patientId)) {
+                    return laneNames[lane - 1];
+                }
             }
         }
 
-        if (assignedLane != -1) {
-            break;
-        }
+        return "Not assigned";
     }
-
-    // Display patient information
-    txtResultPatientName.setText(patient.getFullName());
-    txtResultAssignedLane.setText(String.valueOf(assignedLane));
-    txtResultQ.setText(String.valueOf(patient.getQueueNumber()));
-
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Patient successfully found!"
-    );
-}
-
-private void clearResults() {
-
-    txtResultPatientName.setText("");
-    txtResultAssignedLane.setText("");
-    txtResultQ.setText("");
-
-}
-
-private void btnReturnToQueue(java.awt.event.ActionEvent evt) {
-
-    QueueManagementDashboard dashboard =
-            new QueueManagementDashboard(manager);
-
-    dashboard.setVisible(true);
-
-    this.dispose();
-
-}
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -19,6 +19,7 @@ public class PriorityPatient extends Patient {
     }
 
     // Getter
+    
     public String getPriorityType() {
         return priorityType;
     }
