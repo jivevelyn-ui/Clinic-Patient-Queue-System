@@ -1,44 +1,514 @@
-package clinicqueuesystem;
 
-public class QueueManagementDashboard extends javax.swing.JFrame {
+package clinicqueuesystem;
+import javax.swing.*;
+import java.awt.*;
+
+    QueueManagementDashboard(PatientManager manager) {
+    }
+
+    void setVisible(boolean b) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+public class QueueManagementDashboard extends JFrame {
 
     private PatientManager manager;
 
+    // Queue display fields
+    private JTextField txtQueuePriorityLane1;
+    private JTextField txtQueuePriorityLane2;
+    private JTextField txtQueueRegularLane;
+    private JTextField txtQueueRegularLane4;
+
+    // Upcoming patient fields
+    private JTextField txtQueue1;
+    private JTextField txtQueue2;
+    private JTextField txtQueue3;
+
+    // Buttons
+    private JButton btnLane1callnext;
+    private JButton btnLane2callnext;
+    private JButton btnLane3callnext;
+    private JButton btnLane4callnext;
+    private JButton btnRegistration;
+    private JButton btnSearchPatient;
+
+    // Colors
+    private final Color HEADER_COLOR = new Color(22, 60, 69);
+    private final Color LANE_COLOR = new Color(220, 248, 234);
+    private final Color BUTTON_RED = new Color(204, 0, 51);
+    private final Color BUTTON_BLUE = new Color(0, 0, 204);
+
+    // Constructors
     public QueueManagementDashboard() {
         this(new PatientManager());
     }
 
-public QueueManagementDashboard(PatientManager manager) {
+    public QueueManagementDashboard(PatientManager manager) {
 
-    initComponents();
+        this.manager = manager;
 
-    this.manager = manager;
+        initComponents();
 
-    refreshQueues();
-}
-    private void callNextPatient(int laneNumber) {
-
-    Patient patient = manager.callNextPatient(laneNumber);
-
-    if (patient == null) {
-
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "No waiting patients in Lane " + laneNumber + "."
-        );
-
-    } else {
-
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Patient marked as served.\n"
-            + "Queue Number: " + patient.getQueueNumber()
-            + "\nPatient ID: " + patient.getPatientId()
-        );
+        refreshQueues();
     }
 
-    refreshQueues();
+    // Initialize JFrame
+    private void initComponents() {
+
+        setTitle("Queue Management Dashboard");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(1100, 680);
+        setLocationRelativeTo(null);
+        setResizable(true);
+
+        setLayout(new BorderLayout());
+
+        // ==================================
+        // HEADER
+        // ==================================
+
+        JPanel header = new JPanel();
+        header.setBackground(HEADER_COLOR);
+        header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
+        header.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JLabel lblHeader = new JLabel("QUEUE MANAGEMENT");
+        lblHeader.setFont(new Font("Arial", Font.BOLD, 24));
+        lblHeader.setForeground(Color.WHITE);
+
+        JLabel lblTitle = new JLabel("Clinic Patient Queue System");
+        lblTitle.setFont(new Font("Arial", Font.PLAIN, 14));
+        lblTitle.setForeground(Color.WHITE);
+
+        header.add(lblHeader);
+        header.add(Box.createVerticalStrut(12));
+        header.add(lblTitle);
+
+        add(header, BorderLayout.NORTH);
+
+        // ==================================
+        // MAIN PANEL
+        // ==================================
+
+        JPanel mainPanel = new JPanel();
+        mainPanel.setBackground(new Color(245, 245, 245));
+        mainPanel.setLayout(new BorderLayout(10, 15));
+
+        mainPanel.setBorder(
+            BorderFactory.createEmptyBorder(15, 10, 15, 10)
+        );
+
+        // ==================================
+        // NOW SERVING / LANE PANELS
+        // ==================================
+
+        JPanel laneContainer = new JPanel(new GridLayout(1, 4, 15, 0));
+        laneContainer.setBackground(new Color(245, 245, 245));
+
+        txtQueuePriorityLane1 = new JTextField();
+        txtQueuePriorityLane2 = new JTextField();
+        txtQueueRegularLane = new JTextField();
+        txtQueueRegularLane4 = new JTextField();
+
+        btnLane1callnext = new JButton("Call Next");
+        btnLane2callnext = new JButton("Call Next");
+        btnLane3callnext = new JButton("Call Next");
+        btnLane4callnext = new JButton("Call Next");
+
+        laneContainer.add(createLanePanel(
+            "PRIORITY LANE 1",
+            txtQueuePriorityLane1,
+            btnLane1callnext
+        ));
+
+        laneContainer.add(createLanePanel(
+            "PRIORITY LANE 2",
+            txtQueuePriorityLane2,
+            btnLane2callnext
+        ));
+
+        laneContainer.add(createLanePanel(
+            "REGULAR LANE 3",
+            txtQueueRegularLane,
+            btnLane3callnext
+        ));
+
+        laneContainer.add(createLanePanel(
+            "REGULAR LANE 4",
+            txtQueueRegularLane4,
+            btnLane4callnext
+        ));
+
+        // Button events
+        btnLane1callnext.addActionListener(e -> callNextPatient(1));
+        btnLane2callnext.addActionListener(e -> callNextPatient(2));
+        btnLane3callnext.addActionListener(e -> callNextPatient(3));
+        btnLane4callnext.addActionListener(e -> callNextPatient(4));
+
+        JLabel lblNowServing = new JLabel("Now Serving");
+        lblNowServing.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        JPanel laneSection = new JPanel(new BorderLayout(5, 10));
+        laneSection.setBackground(new Color(245, 245, 245));
+
+        laneSection.add(lblNowServing, BorderLayout.NORTH);
+        laneSection.add(laneContainer, BorderLayout.CENTER);
+
+        // ==================================
+        // UPCOMING PATIENTS
+        // ==================================
+
+        JPanel upcomingPanel = new JPanel();
+        upcomingPanel.setBackground(new Color(245, 245, 245));
+        upcomingPanel.setLayout(new BoxLayout(
+            upcomingPanel, BoxLayout.Y_AXIS
+        ));
+
+        JLabel lblUpcomingPatient = new JLabel("Upcoming Patients");
+        lblUpcomingPatient.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        txtQueue1 = createQueueField();
+        txtQueue2 = createQueueField();
+        txtQueue3 = createQueueField();
+
+        upcomingPanel.add(lblUpcomingPatient);
+        upcomingPanel.add(Box.createVerticalStrut(10));
+        upcomingPanel.add(txtQueue1);
+        upcomingPanel.add(Box.createVerticalStrut(8));
+        upcomingPanel.add(txtQueue2);
+        upcomingPanel.add(Box.createVerticalStrut(8));
+        upcomingPanel.add(txtQueue3);
+
+        // ==================================
+        // ACTION BUTTONS
+        // ==================================
+
+        btnRegistration = new JButton("Register Patient");
+        btnSearchPatient = new JButton("Search Patient");
+
+        styleActionButton(btnRegistration);
+        styleActionButton(btnSearchPatient);
+
+        btnRegistration.addActionListener(e -> {
+
+            PatientRegistration registration =
+                new PatientRegistration(manager);
+
+            registration.setLocationRelativeTo(this);
+            registration.setVisible(true);
+
+            this.dispose();
+        });
+
+        btnSearchPatient.addActionListener(
+            e -> searchPatient()
+        );
+
+        JPanel actionPanel = new JPanel(
+            new FlowLayout(FlowLayout.CENTER, 50, 30)
+        );
+
+        actionPanel.setBackground(new Color(245, 245, 245));
+
+        actionPanel.add(btnRegistration);
+        actionPanel.add(btnSearchPatient);
+
+        // ==================================
+        // BOTTOM SECTION
+        // ==================================
+
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+
+        bottomPanel.setBackground(new Color(245, 245, 245));
+
+        bottomPanel.add(upcomingPanel, BorderLayout.WEST);
+        bottomPanel.add(actionPanel, BorderLayout.CENTER);
+
+        mainPanel.add(laneSection, BorderLayout.NORTH);
+        mainPanel.add(bottomPanel, BorderLayout.CENTER);
+
+        add(mainPanel, BorderLayout.CENTER);
+    }
+
+    // ==================================
+    // CREATE LANE PANEL
+    // ==================================
+
+    private JPanel createLanePanel(
+        String laneName,
+        JTextField queueField,
+        JButton callButton
+    ) {
+
+        JPanel panel = new JPanel();
+
+        panel.setBackground(LANE_COLOR);
+
+        panel.setLayout(new BoxLayout(
+            panel, BoxLayout.Y_AXIS
+        ));
+
+        panel.setBorder(
+            BorderFactory.createEmptyBorder(12, 10, 12, 10)
+        );
+
+        JLabel laneLabel = new JLabel(laneName);
+
+        laneLabel.setFont(
+            new Font("Arial", Font.BOLD, 17)
+        );
+
+        laneLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        queueField.setEditable(false);
+        queueField.setHorizontalAlignment(JTextField.CENTER);
+        queueField.setFont(new Font("Arial", Font.BOLD, 20));
+        queueField.setMaximumSize(new Dimension(220, 42));
+        queueField.setPreferredSize(new Dimension(180, 42));
+        queueField.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        callButton.setBackground(BUTTON_RED);
+        callButton.setForeground(Color.WHITE);
+        callButton.setFont(new Font("Arial", Font.BOLD, 14));
+        callButton.setFocusPainted(false);
+        callButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        panel.add(laneLabel);
+        panel.add(Box.createVerticalStrut(18));
+        panel.add(queueField);
+        panel.add(Box.createVerticalStrut(12));
+        panel.add(callButton);
+
+        return panel;
+    }
+
+    // ==================================
+    // CREATE QUEUE FIELD
+    // ==================================
+
+    private JTextField createQueueField() {
+
+        JTextField field = new JTextField();
+
+        field.setEditable(false);
+
+        field.setHorizontalAlignment(
+            JTextField.CENTER
+        );
+
+        field.setFont(
+            new Font("Arial", Font.BOLD, 16)
+        );
+
+        field.setMaximumSize(
+            new Dimension(200, 40)
+        );
+
+        field.setPreferredSize(
+            new Dimension(180, 40)
+        );
+
+        return field;
+    }
+
+    // ==================================
+    // STYLE ACTION BUTTONS
+    // ==================================
+
+    private void styleActionButton(JButton button) {
+
+        button.setBackground(BUTTON_BLUE);
+        button.setForeground(Color.WHITE);
+
+        button.setFont(
+            new Font("Arial", Font.BOLD, 14)
+        );
+
+        button.setFocusPainted(false);
+    }
+
+    // ==================================
+    // CALL NEXT PATIENT
+    // ==================================
+
+    private void callNextPatient(int laneNumber) {
+
+        Patient patient = manager.callNextPatient(laneNumber);
+
+        if (patient == null) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "No waiting patients in Lane " + laneNumber + "."
+            );
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Patient has been called!\n"
+                + "Queue Number: Q-" + patient.getQueueNumber()
+            );
+        }
+
+        refreshQueues();
+    }
+
+    // ==================================
+    // SEARCH PATIENT
+    // ==================================
+
+    private void searchPatient() {
+
+        String patientId = JOptionPane.showInputDialog(
+            this,
+            "Enter Patient ID:"
+        );
+
+        if (patientId == null || patientId.trim().isEmpty()) {
+            return;
+        }
+
+        Patient patient = manager.searchPatient(
+            patientId.trim()
+        );
+
+        if (patient == null) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Patient not found in the waiting queues."
+            );
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Patient Found!\n"
+                + "Queue Number: Q-" + patient.getQueueNumber()
+            );
+        }
+    }
+
+    // ==================================
+    // REFRESH ALL QUEUES
+    // ==================================
+
+    private void refreshQueues() {
+
+        displayLane(1, txtQueuePriorityLane1);
+        displayLane(2, txtQueuePriorityLane2);
+        displayLane(3, txtQueueRegularLane);
+        displayLane(4, txtQueueRegularLane4);
+
+        displayUpcomingPatients();
+    }
+
+    // ==================================
+    // DISPLAY FIRST PATIENT IN EACH LANE
+    // ==================================
+
+    private void displayLane(
+        int laneNumber,
+        JTextField queueField
+    ) {
+
+        PatientQueue queue = manager.getLane(laneNumber);
+
+        queueField.setEditable(false);
+
+        if (queue.isEmpty()) {
+
+            queueField.setText("");
+
+        } else {
+
+            Patient patient = queue.getAt(0);
+
+            queueField.setText(
+                "Q-" + patient.getQueueNumber()
+            );
+        }
+    }
+
+    // ==================================
+    // DISPLAY UPCOMING PATIENTS
+    // ==================================
+
+    private void displayUpcomingPatients() {
+
+        JTextField[] upcomingFields = {
+            txtQueue1,
+            txtQueue2,
+            txtQueue3
+        };
+
+        // Clear all upcoming fields
+        for (JTextField field : upcomingFields) {
+            field.setText("");
+        }
+
+        int count = 0;
+
+        // Check all four lanes
+        for (int lane = 1; lane <= 4; lane++) {
+
+            PatientQueue queue = manager.getLane(lane);
+
+            // Skip index 0 because it is already
+            // displayed in the lane's main field
+            for (int i = 1; i < queue.getSize(); i++) {
+
+                if (count >= upcomingFields.length) {
+                    return;
+                }
+
+                Patient patient = queue.getAt(i);
+
+                upcomingFields[count].setText(
+                    "Q-" + patient.getQueueNumber()
+                );
+
+                count++;
+            }
+        }
+    }
+
+    // ==================================
+    // MAIN METHOD
+    // ==================================
+
+    public static void main(String args[]) {
+
+        try {
+
+            for (UIManager.LookAndFeelInfo info :
+                    UIManager.getInstalledLookAndFeels()) {
+
+                if ("Nimbus".equals(info.getName())) {
+
+                    UIManager.setLookAndFeel(
+                        info.getClassName()
+                    );
+
+                    break;
+                }
+            }
+
+        } catch (Exception ex) {
+
+            ex.printStackTrace();
+        }
+
+        java.awt.EventQueue.invokeLater(() -> {
+
+            new QueueManagementDashboard().setVisible(true);
+
+        });
+    }
 }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -51,35 +521,33 @@ public QueueManagementDashboard(PatientManager manager) {
         jScrollPane3 = new javax.swing.JScrollPane();
         btnSearchPatient = new javax.swing.JButton();
         btnRegistration = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        btnLane1callnext = new javax.swing.JButton();
-        btnLane2callnext = new javax.swing.JButton();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
-        btnLane3callnext = new javax.swing.JButton();
-        txtQueue1Lane3 = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        txtQueue1lane4 = new javax.swing.JTextField();
-        btnLane4callnext = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
-        txtQueue1Lane5 = new javax.swing.JTextField();
-        txtQueue1Lane6 = new javax.swing.JTextField();
-        txtQueue1Lane7 = new javax.swing.JTextField();
-        txtQueue1Lane8 = new javax.swing.JTextField();
+        lblUpcomingPatient = new javax.swing.JLabel();
+        lblNowServing = new javax.swing.JLabel();
+        txtQueue1 = new javax.swing.JTextField();
         jPanel1 = new javax.swing.JPanel();
-        lblCalendar = new javax.swing.JLabel();
-        lblCalendar1 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
+        lblHeader = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        txtQueue1Lane1 = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
+        txtQueuePriorityLane1 = new javax.swing.JTextField();
+        btnLane1callnext = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         txtQueue1Lane4 = new javax.swing.JTextField();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel8 = new javax.swing.JLabel();
+        txtQueuePriorityLane2 = new javax.swing.JTextField();
+        btnLane2callnext = new javax.swing.JButton();
+        txtQueue2 = new javax.swing.JTextField();
+        txtQueue3 = new javax.swing.JTextField();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        btnLane3callnext = new javax.swing.JButton();
+        txtQueueRegularLane = new javax.swing.JTextField();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        txtQueueRegularLane4 = new javax.swing.JTextField();
+        btnLane4callnext = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 153, 204));
@@ -104,7 +572,62 @@ public QueueManagementDashboard(PatientManager manager) {
             }
         });
 
-        jLabel2.setText("Upcoming Patients");
+        lblUpcomingPatient.setText("Upcoming Patients");
+
+        lblNowServing.setText("Now Serving");
+
+        txtQueue1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtQueue1ActionPerformed(evt);
+            }
+        });
+
+        jPanel1.setBackground(new java.awt.Color(22, 60, 69));
+        jPanel1.setToolTipText("");
+
+        lblHeader.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblHeader.setForeground(new java.awt.Color(255, 255, 255));
+        lblHeader.setText("QUEUE MANAGEMENT");
+
+        lblTitle.setBackground(new java.awt.Color(255, 255, 255));
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitle.setText("Clinic Patient Queue System");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(51, 560, Short.MAX_VALUE))))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblTitle)
+                .addContainerGap(8, Short.MAX_VALUE))
+        );
+
+        jPanel2.setBackground(new java.awt.Color(220, 248, 234));
+
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setText("PRIORTY LANE 1");
+
+        txtQueuePriorityLane1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtQueuePriorityLane1ActionPerformed(evt);
+            }
+        });
 
         btnLane1callnext.setBackground(new java.awt.Color(204, 0, 51));
         btnLane1callnext.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -113,6 +636,58 @@ public QueueManagementDashboard(PatientManager manager) {
         btnLane1callnext.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLane1callnextActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtQueuePriorityLane1)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(39, 39, 39)
+                        .addComponent(btnLane1callnext)))
+                .addContainerGap(21, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel4)
+                .addGap(18, 18, 18)
+                .addComponent(txtQueuePriorityLane1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addComponent(btnLane1callnext)
+                .addContainerGap())
+        );
+
+        jPanel3.setBackground(new java.awt.Color(227, 252, 240));
+
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setText("PRIORITY LANE 2");
+
+        txtQueue1Lane4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtQueue1Lane4ActionPerformed(evt);
+            }
+        });
+
+        jPanel4.setBackground(new java.awt.Color(227, 252, 240));
+
+        jLabel8.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel8.setText("PRIORITY LANE 2");
+
+        txtQueuePriorityLane2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtQueuePriorityLane2ActionPerformed(evt);
             }
         });
 
@@ -126,17 +701,81 @@ public QueueManagementDashboard(PatientManager manager) {
             }
         });
 
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtQueuePriorityLane2)))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addComponent(btnLane2callnext)))
+                .addContainerGap(30, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtQueuePriorityLane2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnLane2callnext)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtQueue1Lane4))
+                .addContainerGap(42, Short.MAX_VALUE))
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtQueue1Lane4, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        );
+
+        txtQueue2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtQueue2ActionPerformed(evt);
+            }
+        });
+
+        txtQueue3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtQueue3ActionPerformed(evt);
+            }
+        });
+
+        jPanel5.setBackground(new java.awt.Color(227, 252, 240));
+
         jLabel6.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel6.setText("LANE 3");
-
-        jLabel11.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel11.setText("REGULAR");
-
-        jLabel16.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jLabel16.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel16.setText("QUEUE NO.");
+        jLabel6.setText("REGULAR LANE 3");
 
         btnLane3callnext.setBackground(new java.awt.Color(204, 0, 51));
         btnLane3callnext.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -148,27 +787,50 @@ public QueueManagementDashboard(PatientManager manager) {
             }
         });
 
-        txtQueue1Lane3.addActionListener(new java.awt.event.ActionListener() {
+        txtQueueRegularLane.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1Lane3ActionPerformed(evt);
+                txtQueueRegularLaneActionPerformed(evt);
             }
         });
 
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(49, 49, 49)
+                .addComponent(btnLane3callnext)
+                .addContainerGap(55, Short.MAX_VALUE))
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtQueueRegularLane)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(jLabel6)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtQueueRegularLane, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnLane3callnext)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel6.setBackground(new java.awt.Color(227, 252, 240));
+
         jLabel7.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel7.setText("LANE 4");
+        jLabel7.setText("REGULAR LANE 4");
 
-        jLabel10.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel10.setText("REGULAR");
-
-        jLabel18.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel18.setText("QUEUE NO.");
-
-        txtQueue1lane4.addActionListener(new java.awt.event.ActionListener() {
+        txtQueueRegularLane4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1lane4ActionPerformed(evt);
+                txtQueueRegularLane4ActionPerformed(evt);
             }
         });
 
@@ -182,285 +844,102 @@ public QueueManagementDashboard(PatientManager manager) {
             }
         });
 
-        jLabel3.setText("Now Serving");
-
-        txtQueue1Lane5.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1Lane5ActionPerformed(evt);
-            }
-        });
-
-        txtQueue1Lane6.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1Lane6ActionPerformed(evt);
-            }
-        });
-
-        txtQueue1Lane7.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1Lane7ActionPerformed(evt);
-            }
-        });
-
-        txtQueue1Lane8.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1Lane8ActionPerformed(evt);
-            }
-        });
-
-        jPanel1.setBackground(new java.awt.Color(22, 60, 69));
-        jPanel1.setToolTipText("");
-
-        lblCalendar.setText("jLabel1");
-
-        lblCalendar1.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
-        lblCalendar1.setForeground(new java.awt.Color(255, 255, 255));
-        lblCalendar1.setText("QUEUE MANAGEMENT");
-
-        jLabel13.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel13.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel13.setText("Clinic Patient Queue System");
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(lblCalendar1, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblCalendar, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(51, 51, 51))))
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel7))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGap(35, 35, 35)
+                        .addComponent(btnLane4callnext))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(txtQueueRegularLane4, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(25, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblCalendar1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblCalendar))
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtQueueRegularLane4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel13)
-                .addContainerGap(8, Short.MAX_VALUE))
-        );
-
-        jPanel2.setBackground(new java.awt.Color(220, 248, 234));
-
-        jLabel4.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("PRIORTY LANE 1");
-
-        txtQueue1Lane1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1Lane1ActionPerformed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtQueue1Lane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4))
-                .addContainerGap(38, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel4)
-                .addGap(18, 18, 18)
-                .addComponent(txtQueue1Lane1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(16, Short.MAX_VALUE))
-        );
-
-        jLabel1.setText("jLabel1");
-
-        jPanel3.setBackground(new java.awt.Color(227, 252, 240));
-
-        jLabel5.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel5.setText("LANE 2");
-
-        txtQueue1Lane4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQueue1Lane4ActionPerformed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(31, 31, 31)
-                        .addComponent(jLabel5))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(19, 19, 19)
-                        .addComponent(txtQueue1Lane4, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(21, Short.MAX_VALUE))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
-                .addComponent(txtQueue1Lane4, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(btnLane4callnext)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(36, 36, 36)
-                                .addComponent(btnLane1callnext))
-                            .addGroup(layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(19, 19, 19)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                        .addComponent(txtQueue1Lane5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(10, 10, 10)))
-                                .addComponent(txtQueue1Lane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(29, 29, 29)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(6, 6, 6)
-                                        .addComponent(btnLane2callnext))
-                                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(75, 75, 75)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(txtQueue1Lane7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(txtQueue1Lane8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(152, 152, 152)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel6)
-                                .addComponent(jLabel11))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel16)
-                                .addGap(5, 5, 5))
-                            .addComponent(btnLane3callnext)
-                            .addComponent(txtQueue1Lane3, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(68, 68, 68)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addComponent(jLabel7)
-                                        .addComponent(jLabel10))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(5, 5, 5)
-                                        .addComponent(jLabel18))))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(54, 54, 54)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtQueue1lane4, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnLane4callnext))))
-                        .addGap(20, 20, 20)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnRegistration)
-                            .addComponent(btnSearchPatient)))
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(txtQueue3, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(txtQueue1, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtQueue2, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblUpcomingPatient, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnSearchPatient)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(22, 22, 22)
+                                .addComponent(btnRegistration)
+                                .addGap(78, 78, 78))))
+                    .addComponent(lblNowServing, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNowServing)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                        .addGap(18, 18, 18)
+                        .addComponent(lblUpcomingPatient)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtQueue1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtQueue2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtQueue3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(61, 61, 61))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel3)
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
-                                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(14, 14, 14)))))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnLane2callnext)
-                        .addGap(129, 129, 129)
-                        .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(30, 30, 30)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel6)
-                            .addComponent(jLabel7)
                             .addComponent(btnSearchPatient)
-                            .addComponent(btnLane1callnext))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel11)
-                            .addComponent(jLabel10))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel16)
-                            .addComponent(jLabel18)
                             .addComponent(btnRegistration))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtQueue1Lane3, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtQueue1lane4, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(27, 27, 27)
-                                .addComponent(jLabel1)))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(btnLane3callnext))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(26, 26, 26)
-                                .addComponent(btnLane4callnext)))
-                        .addGap(4, 4, 4)))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtQueue1Lane6, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtQueue1Lane5, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtQueue1Lane8, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtQueue1Lane7, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(32, 32, 32))
+                        .addGap(74, 74, 74))))
         );
 
         pack();
@@ -520,37 +999,37 @@ public QueueManagementDashboard(PatientManager manager) {
         callNextPatient(3);
     }//GEN-LAST:event_btnLane3callnextActionPerformed
 
-    private void txtQueue1Lane1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1Lane1ActionPerformed
+    private void txtQueuePriorityLane1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueuePriorityLane1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtQueue1Lane1ActionPerformed
+    }//GEN-LAST:event_txtQueuePriorityLane1ActionPerformed
 
-    private void txtQueue1lane4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1lane4ActionPerformed
+    private void txtQueueRegularLane4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueueRegularLane4ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtQueue1lane4ActionPerformed
+    }//GEN-LAST:event_txtQueueRegularLane4ActionPerformed
 
     private void txtQueue1Lane4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1Lane4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtQueue1Lane4ActionPerformed
 
-    private void txtQueue1Lane3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1Lane3ActionPerformed
+    private void txtQueueRegularLaneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueueRegularLaneActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtQueue1Lane3ActionPerformed
+    }//GEN-LAST:event_txtQueueRegularLaneActionPerformed
 
-    private void txtQueue1Lane5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1Lane5ActionPerformed
+    private void txtQueue1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtQueue1Lane5ActionPerformed
+    }//GEN-LAST:event_txtQueue1ActionPerformed
 
-    private void txtQueue1Lane6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1Lane6ActionPerformed
+    private void txtQueue2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtQueue1Lane6ActionPerformed
+    }//GEN-LAST:event_txtQueue2ActionPerformed
 
-    private void txtQueue1Lane7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1Lane7ActionPerformed
+    private void txtQueue3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue3ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtQueue1Lane7ActionPerformed
+    }//GEN-LAST:event_txtQueue3ActionPerformed
 
-    private void txtQueue1Lane8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueue1Lane8ActionPerformed
+    private void txtQueuePriorityLane2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQueuePriorityLane2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtQueue1Lane8ActionPerformed
+    }//GEN-LAST:event_txtQueuePriorityLane2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -584,146 +1063,28 @@ public QueueManagementDashboard(PatientManager manager) {
     private javax.swing.JButton btnLane4callnext;
     private javax.swing.JButton btnRegistration;
     private javax.swing.JButton btnSearchPatient;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JLabel lblCalendar;
-    private javax.swing.JLabel lblCalendar1;
-    private javax.swing.JTextField txtQueue1Lane1;
-    private javax.swing.JTextField txtQueue1Lane3;
+    private javax.swing.JLabel lblHeader;
+    private javax.swing.JLabel lblNowServing;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblUpcomingPatient;
+    private javax.swing.JTextField txtQueue1;
     private javax.swing.JTextField txtQueue1Lane4;
-    private javax.swing.JTextField txtQueue1Lane5;
-    private javax.swing.JTextField txtQueue1Lane6;
-    private javax.swing.JTextField txtQueue1Lane7;
-    private javax.swing.JTextField txtQueue1Lane8;
-    private javax.swing.JTextField txtQueue1lane4;
+    private javax.swing.JTextField txtQueue2;
+    private javax.swing.JTextField txtQueue3;
+    private javax.swing.JTextField txtQueuePriorityLane1;
+    private javax.swing.JTextField txtQueuePriorityLane2;
+    private javax.swing.JTextField txtQueueRegularLane;
+    private javax.swing.JTextField txtQueueRegularLane4;
     // End of variables declaration//GEN-END:variables
-
-    // Refresh all four waiting lanes
-        private void refreshQueues() {
-
-            displayLane(1,
-                new javax.swing.JTextField[]{
-                    txtQueue1Lane1, txtQueue2Lane1,
-                    txtQueue3Lane1, txtQueue4Lane1
-                },
-                new javax.swing.JTextField[]{
-                    txtPatientID1Lane1, txtPatientID2Lane1,
-                    txtPatientID3Lane1, txtPatientID4Lane1
-                }
-            );
-
-            displayLane(2,
-                new javax.swing.JTextField[]{
-                    txtQueue1Lane2, txtQueue2Lane2,
-                    txtQueue3Lane2, txtQueue4Lane2
-                },
-                new javax.swing.JTextField[]{
-                    txtPatientID1Lane2, txtPatientID2Lane2,
-                    txtPatientID3Lane2, txtPatientID4Lane2
-                }
-            );
-
-            displayLane(3,
-                new javax.swing.JTextField[]{
-                    txtQueue1Lane3, txtQueue2Lane3,
-                    txtQueue3Lane3, txtQueue4Lane3
-                },
-                new javax.swing.JTextField[]{
-                    txtPatientID1Lane3, txtPatientID2Lane3,
-                    txtPatientID3Lane3, txtPatientID4Lane3
-                }
-            );
-
-            displayLane(4,
-                new javax.swing.JTextField[]{
-                    txtQueue1lane4, txtQueue2Lane4,
-                    txtQueue3Lane4, txtQueue4Lane4
-                },
-                new javax.swing.JTextField[]{
-                    txtPatientID1Lane4, txtPatientID2Lane4,
-                    txtPatientID3Lane4, txtPatientID4Lane4
-                }
-            );
-        }
-
-        // Display the first four patients in a lane
-        private void displayLane(int laneNumber,
-                javax.swing.JTextField[] queueFields,
-                javax.swing.JTextField[] idFields) {
-
-            PatientQueue queue = manager.getLane(laneNumber);
-
-            for (int i = 0; i < 4; i++) {
-
-                queueFields[i].setEditable(false);
-                idFields[i].setEditable(false);
-
-                if (i < queue.getSize()) {
-
-                    Patient patient = queue.getAt(i);
-
-                    queueFields[i].setText(
-                        String.valueOf(patient.getQueueNumber())
-                    );
-
-                    idFields[i].setText(
-                        patient.getPatientId()
-                    );
-
-                } else {
-
-                    queueFields[i].setText("");
-                    idFields[i].setText("");
-                }
-            }
-        }
-
-    // Display patients in a specific lane
-    private void displayLane(int laneNumber,
-                             javax.swing.JTextArea textArea) {
-
-        PatientQueue queue = manager.getLane(laneNumber);
-
-        StringBuilder display = new StringBuilder();
-
-        display.append("QUEUE NO.     PATIENT ID\n");
-        display.append("------------------------------\n");
-
-        if (queue.isEmpty()) {
-
-            display.append("No waiting patients.");
-
-        } else {
-
-            for (int i = 0; i < queue.getSize(); i++) {
-
-                Patient patient = queue.getAt(i);
-
-                display.append("Q-")
-                        .append(patient.getQueueNumber())
-                        .append("       ")
-                        .append(patient.getPatientId())
-                        .append("\n");
-            }
-        }
-
-        textArea.setText(display.toString());
-    }
-    
-    
-}
-
